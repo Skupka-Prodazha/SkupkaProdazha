@@ -1,17 +1,19 @@
 const TG_TOKEN = "9190167301:AAHJXEnp8u4EEc7Ig0LHxbPyusD1qPPV_vo";
 const TG_CHAT_ID = "985908155";
 
-function sendToTelegram(text) {
+function sendToTelegram(text, keyboard = null) {
   if (TG_TOKEN.startsWith("ВСТАВЬТЕ") || TG_CHAT_ID.startsWith("ВСТАВЬТЕ")) {
     console.warn("Telegram не настроен:", text);
     showToast("Демо-режим: заявка сформирована");
     return Promise.resolve();
   }
   const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`;
+  const body = { chat_id: TG_CHAT_ID, text, parse_mode: "HTML" };
+  if (keyboard) body.reply_markup = { inline_keyboard: keyboard };
   return fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: TG_CHAT_ID, text, parse_mode: "HTML" })
+    body: JSON.stringify(body)
   })
     .then(r => r.json())
     .then(res => {

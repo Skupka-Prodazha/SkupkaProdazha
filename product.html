@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Товар — Скупка · Продажа</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <img src="logo.jpg" alt="Скупка · Продажа">
+      <span>Скупка · Продажа</span>
+    </a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="shop.html">Магазин</a>
+      <a href="estimate.html">Оценить технику</a>
+      <a href="booking.html">Бронирование</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+375257705050">+375 (25) 770-50-50</a>
+  </div>
+</header>
+
+<main class="container">
+  <p class="hint"><a href="index.html">Главная</a> / <a href="shop.html">Магазин</a> / <span id="crumb">Товар</span></p>
+  <div id="productView"></div>
+</main>
+
+<footer>
+  <div class="container">© Скупка · Продажа, Гомель</div>
+</footer>
+
+<script>
+async function loadProduct() {
+  const params = new URLSearchParams(location.search);
+  const id = Number(params.get("id"));
+  const view = document.getElementById("productView");
+  if (!id) {
+    view.innerHTML = "<p>Товар не найден.</p>";
+    return;
+  }
+
+  try {
+    const res = await fetch("products.json?t=" + Date.now());
+    const products = await res.json();
+    const p = products.find(x => x.id === id);
+
+    if (!p) {
+      view.innerHTML = "<p>Товар не найден.</p>";
+      return;
+    }
+
+    document.title = `${p.title} — Скупка · Продажа`;
+    document.getElementById("crumb").textContent = p.title;
+
+    view.innerHTML = `
+      <div class="product-page">
+        <div class="product-gallery">
+          <img src="${p.img}" alt="${p.title}">
+        </div>
+        <div class="product-info">
+          <h1>${p.title}</h1>
+          <div class="product-meta">${p.category} · ${p.point}</div>
+          <div class="product-price">${p.price.toFixed(2)} Br</div>
+          <p class="product-desc">${p.description || "Описание не указано."}</p>
+          <div class="btn-row">
+            <button class="btn" onclick="bookProduct(${p.id})">Забронировать</button>
+            <a class="btn btn-outline" href="tel:+375257705050">Позвонить</a>
+          </div>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    view.innerHTML = "<p>Ошибка загрузки товара.</p>";
+    console.error(e);
+  }
+}
+
+window.bookProduct = id => {
+  try {
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    if (!cart.includes(id)) {
+      cart.push(id);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Товар добавлен в бронирование");
+    } else {
+      alert("Товар уже в бронировании");
+    }
+  } catch {
+    alert("Ошибка корзины");
+  }
+};
+
+loadProduct();
+</script>
+</body>
+</html>

@@ -544,3 +544,15 @@ footer {
     padding: 20px;
   }
 }
+.product-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.product-footer {
+  padding: 0 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

@@ -1,5 +1,5 @@
-const TG_TOKEN = "ВСТАВЬТЕ_ТОКЕН_БОТА";
-const TG_CHAT_ID = "ВСТАВЬТЕ_CHAT_ID";
+const TG_TOKEN = "9190167301:AAEixB688NptN3HazkO0Se15AYo7j1QSw1U";
+const TG_CHAT_ID = "985908155";
 
 function sendToTelegram(text) {
   if (TG_TOKEN.startsWith("ВСТАВЬТЕ") || TG_CHAT_ID.startsWith("ВСТАВЬТЕ")) {

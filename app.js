@@ -9,7 +9,7 @@ function sendToTelegram(text, keyboard = null) {
   }
   const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`;
   const body = { chat_id: TG_CHAT_ID, text, parse_mode: "HTML" };
-  if (keyboard) body.reply_markup = { inline_keyboard: keyboard };
+    if (keyboard) body.reply_markup = { inline_keyboard: keyboard };
   return fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

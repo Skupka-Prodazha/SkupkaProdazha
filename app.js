@@ -125,11 +125,10 @@ function initShop() {
 
   document.querySelectorAll(".point-filter, .cat-filter").forEach(cb =>
     cb.addEventListener("change", renderProducts)
-  );
+   );
+
   document.getElementById("sort").addEventListener("change", renderProducts);
 
-  renderProducts();
-}
   const resetBtn = document.getElementById("resetFilters");
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
@@ -139,9 +138,19 @@ function initShop() {
       maxRange.value = 10000;
       document.querySelectorAll(".point-filter, .cat-filter").forEach(cb => cb.checked = false);
       document.getElementById("sort").value = "default";
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) searchInput.value = "";
       renderProducts();
     });
   }
+
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", renderProducts);
+  }
+
+  renderProducts();
+}
 function initEstimate() {
   const form = document.getElementById("estimateForm");
   if (!form) return;

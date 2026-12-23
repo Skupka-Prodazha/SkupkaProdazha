@@ -503,3 +503,44 @@ footer {
   width: auto;
   min-width: 200px;
 }
+/* Страница товара */
+.product-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  background: #fff;
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.product-gallery img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #f1f5f9;
+}
+
+.product-info h1 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.product-info .product-price {
+  font-size: 28px;
+  margin: 16px 0;
+}
+
+.product-desc {
+  color: var(--muted);
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+@media (max-width: 760px) {
+  .product-page {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}

@@ -1,4 +1,4 @@
-const TG_TOKEN = "9190167301:AAEixB688NptN3HazkO0Se15AYo7j1QSw1U";
+const TG_TOKEN = "9190167301:AAHJXEnp8u4EEc7Ig0LHxbPyusD1qPPV_vo";
 const TG_CHAT_ID = "985908155";
 
 function sendToTelegram(text) {

@@ -7,7 +7,7 @@ skupka-site/
 ├── style.css
 ├── app.js
 └── images/
-    ├── logo.png        ← ваш логотип (сохраните как logo.png)
+    ├── logo.jpg        ← ваш логотип (сохраните как logo.png)
     ├── subwoofer.jpg
     ├── watch.jpg
     └── drill.jpg

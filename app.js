@@ -92,11 +92,15 @@ function renderProducts() {
     `Показаны ${list.length === PRODUCTS.length ? "все" : list.length} (${list.length})`;
 
   grid.innerHTML = list.map(p => `
-    <article class="product">
-      <img src="${p.img}" alt="${p.title}">
-      <div class="product-body">
-        <div class="product-title">${p.title}</div>
-        <div class="product-meta">${p.category} · ${p.point}</div>
+        <article class="product">
+      <a href="product.html?id=${p.id}" class="product-link">
+        <img src="${p.img}" alt="${p.title}">
+        <div class="product-body">
+          <div class="product-title">${p.title}</div>
+          <div class="product-meta">${p.category} · ${p.point}</div>
+        </div>
+      </a>
+      <div class="product-footer">
         <div class="product-price">${p.price.toFixed(2)} Br</div>
         <button class="btn" onclick="addToCart(${p.id})">Забронировать</button>
       </div>

@@ -72,6 +72,7 @@ function renderProducts() {
   const points = [...document.querySelectorAll(".point-filter:checked")].map(c => c.value);
   const cats = [...document.querySelectorAll(".cat-filter:checked")].map(c => c.value);
   const sort = document.getElementById("sort").value;
+    const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
 
       let list = PRODUCTS.filter(p =>
     p.price >= min &&

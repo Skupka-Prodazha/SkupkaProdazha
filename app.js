@@ -262,7 +262,14 @@ function initBooking() {
       `Товары:\n${list}\n\n` +
       `<b>Итого: ${total.toFixed(2)} Br</b>`;
 
-    sendToTelegram(text).then(() => {
+        const keyboard = [
+      [
+        { text: "✅ Подтвердить бронь", callback_data: `confirm:${items[0].id}` },
+        { text: "❌ Продано", callback_data: `sold:${items[0].id}` }
+      ]
+    ];
+
+    sendToTelegram(text, keyboard).then(() => {
       setCart([]);
       renderCart();
       form.reset();

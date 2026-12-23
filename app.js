@@ -268,7 +268,8 @@ function initBooking() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  await loadProducts();
   initShop();
   initEstimate();
   initBooking();

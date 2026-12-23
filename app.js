@@ -130,7 +130,18 @@ function initShop() {
 
   renderProducts();
 }
-
+  const resetBtn = document.getElementById("resetFilters");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      minInput.value = 0;
+      maxInput.value = 10000;
+      minRange.value = 0;
+      maxRange.value = 10000;
+      document.querySelectorAll(".point-filter, .cat-filter").forEach(cb => cb.checked = false);
+      document.getElementById("sort").value = "default";
+      renderProducts();
+    });
+  }
 function initEstimate() {
   const form = document.getElementById("estimateForm");
   if (!form) return;

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оценить технику — Скупка · Продажа</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <img src="images/logo.png" alt="Скупка · Продажа">
+      <span>Скупка · Продажа</span>
+    </a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="shop.html">Магазин</a>
+      <a href="estimate.html">Оценить технику</a>
+      <a href="booking.html">Бронирование</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+375257705050">+375 (25) 770-50-50</a>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Оценить технику</h1>
+
+  <form class="form-card" id="estimateForm">
+    <div class="form-field">
+      <label>Ваше имя</label>
+      <input type="text" name="name" required>
+    </div>
+
+    <div class="form-field">
+      <label>Телефон</label>
+      <input type="tel" name="phone" placeholder="Например: +375 29 123-45-67" required>
+    </div>
+
+    <div class="form-field">
+      <label>Что хотите продать</label>
+      <select name="type">
+        <option>Смартфон</option>
+        <option>Ноутбук</option>
+        <option>Планшет</option>
+        <option>Игровая приставка</option>
+        <option>Аудиотехника</option>
+        <option>Другое</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label>Модель и характеристики</label>
+      <input type="text" name="model" placeholder="Например: iPhone 11 64GB" required>
+    </div>
+
+    <div class="form-field">
+      <label>Состояние</label>
+      <select name="condition">
+        <option>Отличное</option>
+        <option>Хорошее</option>
+        <option>Среднее</option>
+        <option>На запчасти</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label>Комментарий (не обязательно)</label>
+      <textarea name="comment"></textarea>
+    </div>
+
+    <button class="btn" type="submit">Отправить на оценку</button>
+  </form>
+</main>
+
+<footer>
+  <div class="container">© Скупка · Продажа, Гомель</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

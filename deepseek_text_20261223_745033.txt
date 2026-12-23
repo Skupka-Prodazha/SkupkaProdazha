@@ -1,0 +1,13 @@
+skupka-site/
+├── index.html
+├── shop.html
+├── estimate.html
+├── booking.html
+├── contacts.html
+├── style.css
+├── app.js
+└── images/
+    ├── logo.png        ← ваш логотип (сохраните как logo.png)
+    ├── subwoofer.jpg
+    ├── watch.jpg
+    └── drill.jpg

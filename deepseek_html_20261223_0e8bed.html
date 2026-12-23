@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронирование — Скупка · Продажа</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <img src="images/logo.png" alt="Скупка · Продажа">
+      <span>Скупка · Продажа</span>
+    </a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="shop.html">Магазин</a>
+      <a href="estimate.html">Оценить технику</a>
+      <a href="booking.html">Бронирование</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+375257705050">+375 (25) 770-50-50</a>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Бронирование</h1>
+  <div id="cartTable"></div>
+
+  <h2>Платёжные реквизиты</h2>
+
+  <form class="form-card" id="bookingForm">
+    <div class="form-field">
+      <label>Ваше имя *</label>
+      <input type="text" name="name" required>
+    </div>
+
+    <div class="form-field">
+      <label>Город (если нужна доставка Европочтой) (необязательно)</label>
+      <input type="text" name="city">
+    </div>
+
+    <div class="form-field">
+      <label>Телефон *</label>
+      <input type="tel" name="phone" placeholder="+375..." required>
+    </div>
+
+    <button class="btn" type="submit">Оформить бронь без оплаты</button>
+  </form>
+</main>
+
+<footer>
+  <div class="container">© Скупка · Продажа, Гомель</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

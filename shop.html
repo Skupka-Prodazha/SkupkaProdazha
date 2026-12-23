@@ -33,45 +33,51 @@
   <p class="hint"><a href="index.html">Главная</a> / Магазин</p>
   <h1>Магазин</h1>
 
-  <section class="filters">
-    <h2 style="margin-top:0">Фильтры</h2>
-
-    <div class="filter-group">
-           <input type="range" id="priceMin" min="0" max="10000" value="0" step="10">
-      <input type="range" id="priceMax" min="0" max="10000" value="10000" step="10">
-      <div class="price-inputs">
-        <input type="number" id="priceMinInput" value="0"> Br
-        <input type="number" id="priceMaxInput" value="10000"> Br
+  <div class="shop-layout">
+    <aside class="filters">
+      <div class="filters-head">
+        <h2>Фильтры</h2>
+        <button type="button" class="reset-btn" id="resetFilters">Сбросить</button>
       </div>
-    </div>
 
-    <div class="filter-group">
-      <label>Точка</label>
-      <div class="btn-row">
-        <label><input type="checkbox" class="point-filter" value="пр. Речицкий 75"> пр. Речицкий 75</label>
-        <label><input type="checkbox" class="point-filter" value="ул. Свиридова 13"> ул. Свиридова 13</label>
+      <div class="filter-group">
+        <label>Цена, Br</label>
+        <div class="price-inputs">
+          <input type="number" id="priceMinInput" value="0" min="0">
+          <span>—</span>
+          <input type="number" id="priceMaxInput" value="10000" min="0">
+        </div>
+        <input type="range" id="priceMin" min="0" max="10000" value="0" step="10">
+        <input type="range" id="priceMax" min="0" max="10000" value="10000" step="10">
       </div>
-    </div>
 
-    <div class="filter-group checkboxes">
-      <label>Категория</label>
-      <label><input type="checkbox" class="cat-filter" value="Автомобильная техника"> Автомобильная техника</label>
-      <label><input type="checkbox" class="cat-filter" value="Аудиотехника"> Аудиотехника</label>
-      <label><input type="checkbox" class="cat-filter" value="Инструмент, расходники"> Инструмент, расходники</label>
-      <label><input type="checkbox" class="cat-filter" value="Часы и фитнес-браслеты"> Часы и фитнес-браслеты</label>
-    </div>
-  </section>
+      <div class="filter-group">
+        <label>Точка</label>
+        <label class="check-item"><input type="checkbox" class="point-filter" value="пр. Речицкий 75"> пр. Речицкий 75</label>
+        <label class="check-item"><input type="checkbox" class="point-filter" value="ул. Свиридова 13"> ул. Свиридова 13</label>
+      </div>
 
-  <div class="toolbar">
-    <span id="count">Показаны все (3)</span>
-    <select id="sort">
-      <option value="default">Исходная сортировка</option>
-      <option value="price-asc">Сначала дешёвые</option>
-      <option value="price-desc">Сначала дорогие</option>
-    </select>
+      <div class="filter-group">
+        <label>Категория</label>
+        <label class="check-item"><input type="checkbox" class="cat-filter" value="Автомобильная техника"> Автомобильная техника</label>
+        <label class="check-item"><input type="checkbox" class="cat-filter" value="Аудиотехника"> Аудиотехника</label>
+        <label class="check-item"><input type="checkbox" class="cat-filter" value="Инструмент, расходники"> Инструмент, расходники</label>
+        <label class="check-item"><input type="checkbox" class="cat-filter" value="Часы и фитнес-браслеты"> Часы и фитнес-браслеты</label>
+      </div>
+    </aside>
+
+    <section class="shop-content">
+      <div class="toolbar">
+        <span id="count">Показаны все (3)</span>
+        <select id="sort">
+          <option value="default">Исходная сортировка</option>
+          <option value="price-asc">Сначала дешёвые</option>
+          <option value="price-desc">Сначала дорогие</option>
+        </select>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
   </div>
-
-  <div class="products" id="products"></div>
 </main>
 
 <footer>

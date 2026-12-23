@@ -67,16 +67,17 @@ function renderProducts() {
   const grid = document.getElementById("products");
   if (!grid) return;
 
-  const min = Number(document.getElementById("priceMinInput").value) || 0;
+    const min = Number(document.getElementById("priceMinInput").value) || 0;
   const max = Number(document.getElementById("priceMaxInput").value) || Infinity;
   const points = [...document.querySelectorAll(".point-filter:checked")].map(c => c.value);
   const cats = [...document.querySelectorAll(".cat-filter:checked")].map(c => c.value);
   const sort = document.getElementById("sort").value;
 
   let list = PRODUCTS.filter(p =>
-    p.price >= min && p.price <= max &&
-    points.includes(p.point) &&
-    cats.includes(p.category)
+    p.price >= min &&
+    p.price <= max &&
+    (points.length === 0 || points.includes(p.point)) &&
+    (cats.length === 0 || cats.includes(p.category))
   );
 
   if (sort === "price-asc") list.sort((a, b) => a.price - b.price);

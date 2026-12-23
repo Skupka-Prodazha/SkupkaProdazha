@@ -73,11 +73,15 @@ function renderProducts() {
   const cats = [...document.querySelectorAll(".cat-filter:checked")].map(c => c.value);
   const sort = document.getElementById("sort").value;
 
-    let list = PRODUCTS.filter(p =>
+      let list = PRODUCTS.filter(p =>
     p.price >= min &&
     p.price <= max &&
     (points.length === 0 || points.includes(p.point)) &&
-    (cats.length === 0 || cats.includes(p.category))
+    (cats.length === 0 || cats.includes(p.category)) &&
+    (query === "" ||
+      p.title.toLowerCase().includes(query) ||
+      p.category.toLowerCase().includes(query) ||
+      p.point.toLowerCase().includes(query))
   );
 
   if (sort === "price-asc") list.sort((a, b) => a.price - b.price);

@@ -1,11 +1,9 @@
-// ====== НАСТРОЙКА TELEGRAM ======
-// Вставьте токен бота и chat_id (инструкция ниже в тексте)
 const TG_TOKEN = "ВСТАВЬТЕ_ТОКЕН_БОТА";
 const TG_CHAT_ID = "ВСТАВЬТЕ_CHAT_ID";
 
 function sendToTelegram(text) {
   if (TG_TOKEN.startsWith("ВСТАВЬТЕ") || TG_CHAT_ID.startsWith("ВСТАВЬТЕ")) {
-    console.warn("Telegram не настроен. Сообщение:", text);
+    console.warn("Telegram не настроен:", text);
     showToast("Демо-режим: заявка сформирована");
     return Promise.resolve();
   }
@@ -22,7 +20,7 @@ function sendToTelegram(text) {
     })
     .catch(err => {
       console.error(err);
-      showToast("Ошибка отправки. Попробуйте ещё раз.");
+      showToast("Ошибка отправки");
     });
 }
 
@@ -40,14 +38,15 @@ function showToast(msg) {
 
 const PRODUCTS = window.PRODUCTS || [];
 
-// ====== КОРЗИНА ======
 function getCart() {
   try { return JSON.parse(localStorage.getItem("cart") || "[]"); }
   catch { return []; }
 }
+
 function setCart(cart) {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
+
 function addToCart(productId) {
   const cart = getCart();
   if (!cart.includes(productId)) {
@@ -58,12 +57,12 @@ function addToCart(productId) {
     showToast("Товар уже в бронировании");
   }
 }
+
 function removeFromCart(productId) {
   setCart(getCart().filter(id => id !== productId));
   if (document.getElementById("cartTable")) renderCart();
 }
 
-// ====== КАТАЛОГ ======
 function renderProducts() {
   const grid = document.getElementById("products");
   if (!grid) return;
@@ -131,7 +130,6 @@ function initShop() {
   renderProducts();
 }
 
-// ====== ФОРМА ОЦЕНКИ ======
 function initEstimate() {
   const form = document.getElementById("estimateForm");
   if (!form) return;
@@ -158,10 +156,80 @@ function initEstimate() {
   });
 }
 
-// ====== БРОНИРОВАНИЕ ======
 function renderCart() {
   const wrap = document.getElementById("cartTable");
   if (!wrap) return;
 
   const cart = getCart();
-  const items = PRODUCTS.filter(p =>
+  const items = PRODUCTS.filter(p => cart.includes(p.id));
+  const total = items.reduce((s, p) => s + p.price, 0);
+
+  if (!items.length) {
+    wrap.innerHTML = "<p>Корзина пуста. Перейдите в <a href='shop.html'>магазин</a>.</p>";
+    return;
+  }
+
+  wrap.innerHTML = `
+    <table>
+      <thead>
+        <tr><th></th><th>Товар</th><th>Цена</th><th>Подытог</th></tr>
+      </thead>
+      <tbody>
+        ${items.map(p => `
+          <tr>
+            <td><button class="remove-btn" onclick="removeFromCart(${p.id})">×</button></td>
+            <td>${p.title}</td>
+            <td>${p.price.toFixed(2)} Br</td>
+            <td>${p.price.toFixed(2)} Br</td>
+          </tr>
+        `).join("")}
+        <tr class="total-row">
+          <td colspan="3">Итого</td>
+          <td>${total.toFixed(2)} Br</td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function initBooking() {
+  const form = document.getElementById("bookingForm");
+  if (!form) return;
+
+  renderCart();
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const cart = getCart();
+    if (!cart.length) return showToast("Корзина пуста");
+
+    const items = PRODUCTS.filter(p => cart.includes(p.id));
+    const total = items.reduce((s, p) => s + p.price, 0);
+
+    const name = form.name.value.trim();
+    const city = form.city.value.trim();
+    const phone = form.phone.value.trim();
+
+    const list = items.map(p => `• ${p.title} — ${p.price.toFixed(2)} Br`).join("\n");
+
+    const text =
+      `🛒 <b>Новое бронирование</b>\n` +
+      `👤 Имя: ${name}\n` +
+      `🏙 Город: ${city || "—"}\n` +
+      `📞 Телефон: ${phone}\n\n` +
+      `Товары:\n${list}\n\n` +
+      `<b>Итого: ${total.toFixed(2)} Br</b>`;
+
+    sendToTelegram(text).then(() => {
+      setCart([]);
+      renderCart();
+      form.reset();
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initShop();
+  initEstimate();
+  initBooking();
+});

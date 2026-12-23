@@ -36,7 +36,17 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove("show"), 3000);
 }
 
-const PRODUCTS = window.PRODUCTS || [];
+let PRODUCTS = [];
+
+async function loadProducts() {
+  try {
+    const res = await fetch("products.json?t=" + Date.now());
+    PRODUCTS = await res.json();
+  } catch (e) {
+    console.error("Не удалось загрузить products.json", e);
+    PRODUCTS = [];
+  }
+}
 
 function getCart() {
   try { return JSON.parse(localStorage.getItem("cart") || "[]"); }

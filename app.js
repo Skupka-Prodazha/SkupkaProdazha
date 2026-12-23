@@ -73,7 +73,7 @@ function renderProducts() {
   const cats = [...document.querySelectorAll(".cat-filter:checked")].map(c => c.value);
   const sort = document.getElementById("sort").value;
 
-  let list = PRODUCTS.filter(p =>
+    let list = PRODUCTS.filter(p =>
     p.price >= min &&
     p.price <= max &&
     (points.length === 0 || points.includes(p.point)) &&

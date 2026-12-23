@@ -47,7 +47,7 @@ const PRODUCTS = [
     price: 450,
     category: "Аудиотехника",
     point: "ул. Свиридова 13",
-    img: "images/subwoofer.jpg"
+     img: "logo.jpg"
   },
   {
     id: 2,
@@ -55,7 +55,7 @@ const PRODUCTS = [
     price: 220,
     category: "Часы и фитнес-браслеты",
     point: "пр. Речицкий 75",
-    img: "images/watch.jpg"
+     img: "logo.jpg"
   },
   {
     id: 3,
@@ -63,7 +63,7 @@ const PRODUCTS = [
     price: 350,
     category: "Инструмент, расходники",
     point: "пр. Речицкий 75",
-    img: "images/drill.jpg"
+     img: "logo.jpg"
   }
 ];
 

@@ -372,3 +372,107 @@ footer {
   .logo img { height: 42px; width: 42px; }
   .phone { font-size: 14px; padding: 8px 12px; }
 }
+/* Раскладка магазина */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.shop-content { min-width: 0; }
+
+.filters {
+  position: sticky;
+  top: 90px;
+  padding: 20px;
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.filters-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.filters-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.reset-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+.reset-btn:hover { text-decoration: underline; }
+
+.filter-group {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-group:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.filter-group > label:first-child {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  margin-bottom: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.price-inputs input { width: 100%; padding: 6px 8px; font-size: 14px; }
+.price-inputs span { color: var(--muted); }
+
+.filter-group input[type="range"] { margin-bottom: 6px; }
+
+/* Карточки товаров — аккуратнее */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product img {
+  height: 170px;
+  object-fit: cover;
+}
+
+.product-body { padding: 14px; gap: 6px; }
+.product-title { font-size: 14.5px; }
+.product-meta { font-size: 13px; }
+.product-price { font-size: 18px; }
+.product .btn { padding: 10px 14px; font-size: 14px; }
+
+/* Адаптив */
+@media (max-width: 860px) {
+  .shop-layout { grid-template-columns: 1fr; }
+  .filters { position: static; }
+}

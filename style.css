@@ -621,3 +621,53 @@ footer {
     min-height: 220px;
   }
 }
+.phone-dropdown {
+  position: relative;
+}
+
+.phone-dropdown .phone {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.phone-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(11,79,156,.15);
+  min-width: 200px;
+  padding: 6px;
+  z-index: 100;
+}
+
+.phone-menu.show {
+  display: block;
+}
+
+.phone-menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14.5px;
+  border-radius: 8px;
+  transition: background .15s;
+}
+
+.phone-menu a:hover {
+  background: var(--soft);
+  color: var(--accent);
+}

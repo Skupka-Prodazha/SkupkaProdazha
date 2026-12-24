@@ -40,30 +40,31 @@
       </div>
     </div>
 
-    <aside class="hero-promo">
-      <img src="promo.jpg" alt="Акция" class="promo-media" onerror="this.style.display='none'">
-      <script>
-(function(){
-  const img = document.querySelector(".promo-media");
-  if (!img) return;
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = "promo.png";
-    img.onerror = () => {
-      const video = document.createElement("video");
-      video.src = "promo.mp4";
-      video.autoplay = true;
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.className = "promo-media";
-      img.replaceWith(video);
-    };
-  };
-})();
-</script>
-      <div class="promo-caption">Акция месяца</div>
-    </aside>
+   </section>
+
+  <section class="hero-promo">
+    <img src="promo.jpg" alt="Акция" class="promo-media" onerror="this.style.display='none'">
+    <script>
+      (function(){
+        const img = document.querySelector(".promo-media");
+        if (!img) return;
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = "promo.png";
+          img.onerror = () => {
+            const video = document.createElement("video");
+            video.src = "promo.mp4";
+            video.autoplay = true;
+            video.muted = true;
+            video.loop = true;
+            video.playsInline = true;
+            video.className = "promo-media";
+            img.replaceWith(video);
+          };
+        };
+      })();
+    </script>
+    <div class="promo-caption">Акция месяца</div>
   </section>
 
   <section class="features">

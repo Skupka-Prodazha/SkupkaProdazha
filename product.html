@@ -71,7 +71,9 @@ async function loadProduct() {
           <div class="product-price">${p.price.toFixed(2)} Br</div>
           <p class="product-desc">${p.description || "Описание не указано."}</p>
           <div class="btn-row">
-            <button class="btn" onclick="bookProduct(${p.id})">Забронировать</button>
+                        ${p.status === "booked"
+              ? `<span class="badge booked">Забронирован</span>`
+              : `<button class="btn" onclick="bookProduct(${p.id})">Забронировать</button>`}
             <a class="btn btn-outline" href="tel:+375257705050">Позвонить</a>
           </div>
         </div>

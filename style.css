@@ -585,7 +585,7 @@ footer {
 }
 .hero-layout {
   display: grid;
-  grid-template-columns: 1fr 280px;
+  grid-template-columns: 1fr 360px;
   gap: 24px;
   align-items: stretch;
   margin-bottom: 40px;

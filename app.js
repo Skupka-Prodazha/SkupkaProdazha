@@ -285,3 +285,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   initEstimate();
   initBooking();
 });
+document.addEventListener("click", e => {
+  const btn = e.target.closest("#phoneBtn");
+  const menu = document.getElementById("phoneMenu");
+  if (!menu) return;
+
+  if (btn) {
+    menu.classList.toggle("show");
+  } else if (!e.target.closest(".phone-dropdown")) {
+    menu.classList.remove("show");
+  }
+});

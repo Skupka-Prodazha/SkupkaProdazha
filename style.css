@@ -583,36 +583,22 @@ footer {
 .notice strong {
   color: #7c2d12;
 }
-.hero-layout {
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 24px;
-  align-items: stretch;
-  margin-bottom: 40px;
-}
-
-.hero-layout .hero {
-  margin-bottom: 0;
-}
-
 .hero-promo {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
   background: #0b4f9c;
   box-shadow: var(--shadow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  margin-bottom: 40px;
 }
 
 .promo-media {
   width: 100%;
-  height: auto;
-  max-height: 100%;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  background: #0b4f9c;
 }
 
 .promo-caption {

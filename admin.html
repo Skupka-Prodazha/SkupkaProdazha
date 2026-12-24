@@ -314,7 +314,47 @@ $("saveItem").onclick = async () => {
     console.error(e);
   }
 };
+$("uploadPromo").onclick = async () => {
+  const file = $("promoFile").files[0];
+  if (!file) {
+    $("promoStatus").textContent = "Выберите файл";
+    return;
+  }
+  try {
+    $("promoStatus").textContent = "Загрузка...";
+    const reader = new FileReader();
+    const base64 = await new Promise(res => {
+      reader.onload = () => res(reader.result.split(",")[1]);
+      reader.readAsDataURL(file);
+    });
 
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+    const fileName = `promo.${ext}`;
+
+    // Получаем sha, если файл уже существует
+    let sha;
+    try {
+      const meta = await api(`contents/${fileName}?ref=${BRANCH}`);
+      sha = meta.sha;
+    } catch {}
+
+    const body = {
+      message: "Обновление постера на главной",
+      content: base64,
+      branch: BRANCH
+    };
+    if (sha) body.sha = sha;
+
+    await api(`contents/${fileName}`, {
+      method: "PUT",
+      body: JSON.stringify(body)
+    });
+
+    $("promoStatus").textContent = "Постер загружен. Подождите 1–2 минуты.";
+  } catch (e) {
+    $("promoStatus").textContent = "Ошибка: " + e.message;
+  }
+};
 if (token) {
   $("tokenInput").value = token;
   loadProducts();

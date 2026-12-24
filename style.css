@@ -646,28 +646,29 @@ footer {
   border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(11,79,156,.15);
-  min-width: 200px;
-  padding: 6px;
+  padding: 8px;
+  gap: 8px;
   z-index: 100;
 }
 
 .phone-menu.show {
-  display: block;
+  display: flex;
 }
 
 .phone-menu a {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
   text-decoration: none;
-  color: var(--text);
-  font-size: 14.5px;
-  border-radius: 8px;
-  transition: background .15s;
+  border-radius: 10px;
+  background: var(--soft);
+  transition: background .15s, transform .15s;
 }
 
 .phone-menu a:hover {
-  background: var(--soft);
-  color: var(--accent);
+  background: #e2e8f0;
+  transform: translateY(-1px);
 }

@@ -556,3 +556,16 @@ footer {
   flex-direction: column;
   gap: 10px;
 }
+.badge {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+}
+
+.badge.booked {
+  background: #e2e8f0;
+  color: #475569;
+}

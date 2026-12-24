@@ -50,7 +50,17 @@
     <button class="btn" id="addBtn">+ Добавить товар</button>
     <button class="btn btn-outline" id="reloadBtn">Обновить список</button>
   </div>
-
+  <div class="admin-box">
+    <h2 style="margin-top:0;">Постер на главной</h2>
+    <p class="hint">Файл заменит текущий <code>promo.jpg</code> на главной странице.</p>
+    <div class="form-field">
+      <input type="file" id="promoFile" accept="image/*">
+    </div>
+    <div class="admin-actions">
+      <button class="btn" id="uploadPromo">Загрузить постер</button>
+      <span id="promoStatus" class="hint"></span>
+    </div>
+  </div>
   <div id="formWrap" class="admin-box" style="display:none;">
     <h2 id="formTitle" style="margin-top:0;">Новый товар</h2>
     <input type="hidden" id="editId">

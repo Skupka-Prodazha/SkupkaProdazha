@@ -607,9 +607,11 @@ footer {
 
 .promo-media {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
   display: block;
+  background: #0b4f9c;
 }
 
 .promo-caption {

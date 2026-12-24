@@ -114,7 +114,9 @@ function renderProducts() {
       </a>
       <div class="product-footer">
         <div class="product-price">${p.price.toFixed(2)} Br</div>
-        <button class="btn" onclick="addToCart(${p.id})">Забронировать</button>
+                ${p.status === "booked"
+          ? `<span class="badge booked">Забронирован</span>`
+          : `<button class="btn" onclick="addToCart(${p.id})">Забронировать</button>`}
       </div>
     </article>
   `).join("") || "<p>Ничего не найдено.</p>";
